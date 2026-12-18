@@ -1,4 +1,6 @@
 import { getToolsByCategory, getCategoryById, categories } from '@/data/tools';
+import type { Metadata } from 'next';
+import { absoluteUrl } from '@/lib/site';
 import { notFound } from 'next/navigation';
 import { CategoryClient } from './CategoryClient';
 
@@ -10,6 +12,23 @@ export async function generateStaticParams() {
   return categories.map((category) => ({
     id: category.id,
   }));
+}
+
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const category = getCategoryById(id);
+  if (!category) notFound();
+
+  const title = `${category.name} · ${category.nameEn}`;
+  const description = category.description;
+  const url = absoluteUrl(`/category/${category.id}`);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: 'website' },
+    twitter: { card: 'summary', title, description },
+  };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
