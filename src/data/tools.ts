@@ -10148,108 +10148,108 @@ export const tools: Tool[] = [
 
 // GitHub 榜单数据 - 按 Stars 总量排名前十
 export const githubTrending = {
-  lastUpdate: '2026-12-14',
-  week: '2026-W51',
+  lastUpdate: '2026-12-21',
+  week: '2026-W52',
   topByStars: [
   {
     "rank": 1,
     "repo": "openclaw/openclaw",
     "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
-    "stars": 396144,
+    "stars": 396535,
     "language": "TypeScript",
     "url": "https://github.com/openclaw/openclaw",
-    "weeklyGrowth": 5420,
+    "weeklyGrowth": 5412,
     "growthRate": 1.4
   },
   {
     "rank": 2,
     "repo": "n8n-io/n8n",
     "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-    "stars": 214112,
+    "stars": 214808,
     "language": "TypeScript",
     "url": "https://github.com/n8n-io/n8n",
-    "weeklyGrowth": 3175,
+    "weeklyGrowth": 3184,
     "growthRate": 1.5
   },
   {
     "rank": 3,
     "repo": "microsoft/vscode",
     "description": "Visual Studio Code",
-    "stars": 195577,
+    "stars": 194616,
     "language": "TypeScript",
     "url": "https://github.com/microsoft/vscode",
-    "weeklyGrowth": 2712,
+    "weeklyGrowth": 2695,
     "growthRate": 1.4
   },
   {
     "rank": 4,
     "repo": "anthropics/claude-code",
     "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
-    "stars": 159243,
+    "stars": 159919,
     "language": "TypeScript",
     "url": "https://github.com/anthropics/claude-code",
-    "weeklyGrowth": 2049,
+    "weeklyGrowth": 2051,
     "growthRate": 1.3
   },
   {
     "rank": 5,
     "repo": "langchain-ai/langchain",
     "description": "The agent engineering platform.",
-    "stars": 150783,
+    "stars": 151007,
     "language": "Python",
     "url": "https://github.com/langchain-ai/langchain",
-    "weeklyGrowth": 1962,
+    "weeklyGrowth": 1966,
     "growthRate": 1.3
   },
   {
     "rank": 6,
     "repo": "vercel/next.js",
     "description": "The React Framework",
-    "stars": 144019,
+    "stars": 144091,
     "language": "JavaScript",
     "url": "https://github.com/vercel/next.js",
-    "weeklyGrowth": 2000,
+    "weeklyGrowth": 1995,
     "growthRate": 1.4
   },
   {
     "rank": 7,
     "repo": "shadcn-ui/ui",
     "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
-    "stars": 130586,
+    "stars": 131143,
     "language": "TypeScript",
     "url": "https://github.com/shadcn-ui/ui",
-    "weeklyGrowth": 1542,
+    "weeklyGrowth": 1544,
     "growthRate": 1.2
   },
   {
     "rank": 8,
     "repo": "supabase/supabase",
     "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
-    "stars": 115960,
+    "stars": 116246,
     "language": "TypeScript",
     "url": "https://github.com/supabase/supabase",
-    "weeklyGrowth": 1444,
+    "weeklyGrowth": 1442,
     "growthRate": 1.2
   },
   {
     "rank": 9,
     "repo": "tailwindlabs/tailwindcss",
     "description": "A utility-first CSS framework for rapid UI development.",
-    "stars": 99157,
+    "stars": 99229,
     "language": "TypeScript",
     "url": "https://github.com/tailwindlabs/tailwindcss",
-    "weeklyGrowth": 1134,
+    "weeklyGrowth": 1129,
     "growthRate": 1.1
   },
   {
     "rank": 10,
     "repo": "commaai/openpilot",
     "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
-    "stars": 64394,
+    "stars": 66395,
     "language": "Python",
     "url": "https://github.com/commaai/openpilot",
-    "weeklyGrowth": 878,
-    "growthRate": 1.4
+    "weeklyGrowth": 876,
+    "growthRate": 1.3
   }
 ],
   topByGrowth: [
@@ -10257,101 +10257,101 @@ export const githubTrending = {
     "rank": 1,
     "repo": "openclaw/openclaw",
     "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
-    "stars": 396144,
+    "stars": 396535,
     "language": "TypeScript",
     "url": "https://github.com/openclaw/openclaw",
-    "weeklyGrowth": 5420,
+    "weeklyGrowth": 5412,
     "growthRate": 1.4
   },
   {
     "rank": 2,
     "repo": "n8n-io/n8n",
     "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-    "stars": 214112,
+    "stars": 214808,
     "language": "TypeScript",
     "url": "https://github.com/n8n-io/n8n",
-    "weeklyGrowth": 3175,
+    "weeklyGrowth": 3184,
     "growthRate": 1.5
   },
   {
     "rank": 3,
     "repo": "microsoft/vscode",
     "description": "Visual Studio Code",
-    "stars": 195577,
+    "stars": 194616,
     "language": "TypeScript",
     "url": "https://github.com/microsoft/vscode",
-    "weeklyGrowth": 2712,
+    "weeklyGrowth": 2695,
     "growthRate": 1.4
   },
   {
     "rank": 4,
     "repo": "anthropics/claude-code",
     "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
-    "stars": 159243,
+    "stars": 159919,
     "language": "TypeScript",
     "url": "https://github.com/anthropics/claude-code",
-    "weeklyGrowth": 2049,
+    "weeklyGrowth": 2051,
     "growthRate": 1.3
   },
   {
     "rank": 5,
     "repo": "vercel/next.js",
     "description": "The React Framework",
-    "stars": 144019,
+    "stars": 144091,
     "language": "JavaScript",
     "url": "https://github.com/vercel/next.js",
-    "weeklyGrowth": 2000,
+    "weeklyGrowth": 1995,
     "growthRate": 1.4
   },
   {
     "rank": 6,
     "repo": "langchain-ai/langchain",
     "description": "The agent engineering platform.",
-    "stars": 150783,
+    "stars": 151007,
     "language": "Python",
     "url": "https://github.com/langchain-ai/langchain",
-    "weeklyGrowth": 1962,
+    "weeklyGrowth": 1966,
     "growthRate": 1.3
   },
   {
     "rank": 7,
     "repo": "shadcn-ui/ui",
     "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
-    "stars": 130586,
+    "stars": 131143,
     "language": "TypeScript",
     "url": "https://github.com/shadcn-ui/ui",
-    "weeklyGrowth": 1542,
+    "weeklyGrowth": 1544,
     "growthRate": 1.2
   },
   {
     "rank": 8,
     "repo": "supabase/supabase",
     "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
-    "stars": 115960,
+    "stars": 116246,
     "language": "TypeScript",
     "url": "https://github.com/supabase/supabase",
-    "weeklyGrowth": 1444,
+    "weeklyGrowth": 1442,
     "growthRate": 1.2
   },
   {
     "rank": 9,
     "repo": "tailwindlabs/tailwindcss",
     "description": "A utility-first CSS framework for rapid UI development.",
-    "stars": 99157,
+    "stars": 99229,
     "language": "TypeScript",
     "url": "https://github.com/tailwindlabs/tailwindcss",
-    "weeklyGrowth": 1134,
+    "weeklyGrowth": 1129,
     "growthRate": 1.1
   },
   {
     "rank": 10,
     "repo": "commaai/openpilot",
     "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
-    "stars": 64394,
+    "stars": 66395,
     "language": "Python",
     "url": "https://github.com/commaai/openpilot",
-    "weeklyGrowth": 878,
-    "growthRate": 1.4
+    "weeklyGrowth": 876,
+    "growthRate": 1.3
   }
 ],
 };
