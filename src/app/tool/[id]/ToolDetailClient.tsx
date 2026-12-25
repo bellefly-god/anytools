@@ -3,7 +3,10 @@
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Globe, Heart, Monitor, Smartphone, Tag } from 'lucide-react';
 import { Header } from '@/components/Header';
-import { categories, type Tool } from '@/data/tools';
+import { categories, hasToolPage, tools, type Tool } from '@/data/tools';
+import { ToolGrid } from '@/components/ToolCard';
+import { categoryGuides } from '@/data/category-guides';
+import { githubTopicCollections } from '@/data/github-topics';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useHistory } from '@/hooks/useHistory';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -27,6 +30,10 @@ export function ToolDetailClient({ tool }: { tool: Tool }) {
   const displayName = lang === 'en' && tool.nameEn ? tool.nameEn : tool.name;
   const displayDescription = lang === 'en' && tool.descriptionEn ? tool.descriptionEn : tool.description;
   const displaySubCategory = lang === 'en' && tool.subCategoryEn ? tool.subCategoryEn : tool.subCategory;
+  const guide = categoryGuides[tool.category];
+  const relatedTools = tools
+    .filter((item) => item.category === tool.category && item.id !== tool.id && hasToolPage(item.id))
+    .slice(0, 5);
 
   const pricingMap = {
     free: t.free,
@@ -170,6 +177,55 @@ export function ToolDetailClient({ tool }: { tool: Tool }) {
           </div>
         </div>
       </section>
+
+      {(relatedTools.length > 0 || (guide && lang === 'zh')) && (
+        <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+          {relatedTools.length > 0 && (
+            <div>
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                  {lang === 'zh' ? '同类工具' : 'Related tools'}
+                </h2>
+                {category && (
+                  <Link
+                    href={`/category/${category.id}`}
+                    className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400"
+                  >
+                    {lang === 'zh' ? '查看该分类全部工具' : 'View all in category'} →
+                  </Link>
+                )}
+              </div>
+              <ToolGrid tools={relatedTools} showFavorite={false} />
+            </div>
+          )}
+
+          {guide && lang === 'zh' && (
+            <div className="mt-8 rounded-3xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                延伸阅读：相关专题
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                {guide.intro}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {guide.relatedTopics.map((topicId) => {
+                  const topic = githubTopicCollections.find((item) => item.id === topicId);
+                  if (!topic) return null;
+                  return (
+                    <Link
+                      key={topicId}
+                      href={`/github/${topicId}`}
+                      className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm text-blue-700 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300"
+                    >
+                      {topic.title}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }

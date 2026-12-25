@@ -133,7 +133,7 @@ export function SearchBar({ onResults }: SearchBarProps) {
               </div>
 
               <p className="text-sm text-gray-500 mb-3">
-                {t.promptsFound} {results.length} {t.tools}
+                {t.searchFound} {results.length} {t.tools}
               </p>
 
               {/* 搜索结果 */}
@@ -182,7 +182,7 @@ export function SearchBar({ onResults }: SearchBarProps) {
             exit={{ opacity: 0, y: -10 }}
             className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl z-50 p-4"
           >
-            <p className="text-sm text-gray-500">{t.promptsNoResults}</p>
+            <p className="text-sm text-gray-500">{t.searchNoResults}</p>
           </motion.div>
         )}
       </AnimatePresence>

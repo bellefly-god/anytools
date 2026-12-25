@@ -27,13 +27,13 @@ export async function generateMetadata({ params }: TopicPageProps): Promise<Meta
   }
 
   return {
-    title: `${topic.title} | AnyTools`,
+    title: topic.title,
     description: topic.seoDescription,
     alternates: {
       canonical: absoluteUrl(`/github/${topic.id}`),
     },
     openGraph: {
-      title: `${topic.title} | AnyTools`,
+      title: topic.title,
       description: topic.seoDescription,
       url: absoluteUrl(`/github/${topic.id}`),
       type: 'article',
@@ -56,6 +56,12 @@ export default async function TopicPage({ params }: TopicPageProps) {
     description: topic.seoDescription,
     url: absoluteUrl(`/github/${topic.id}`),
     about: topic.searchTerms,
+    inLanguage: 'zh-CN',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'AnyTools',
+      url: absoluteUrl('/'),
+    },
   };
 
   return (

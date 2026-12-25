@@ -5,6 +5,7 @@ import { ArrowLeft, FolderKanban } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { GitHubGrowth, GitHubTopicPreview, GitHubTrending } from '@/components/GitHubTrending';
 import { githubTrending } from '@/data/tools';
+import { githubTopicCollections } from '@/data/github-topics';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export function GitHubPageClient() {
@@ -32,8 +33,8 @@ export function GitHubPageClient() {
               </h1>
               <p className="mt-3 max-w-3xl text-gray-600 dark:text-gray-400">
                 {lang === 'zh'
-                  ? '不只看 Stars 和增长榜，也把开发者现在最关心的 MCP Servers、Agent Skills、Prompt Engineering 和规则型资源一起整理出来。'
-                  : 'Beyond stars and growth, this page curates the MCP servers, agent skills, prompt engineering, and rules-oriented repositories developers are actively looking for.'}
+                  ? '不只看 Stars 和增长榜，也把开发者现在最关心的 MCP、Agent Skills、AI Agents、浏览器自动化、RAG 和规则型资源整理成 6 个专题。'
+                  : 'Beyond stars and growth, this page curates six developer topics: MCP, agent skills, AI agents, browser automation, RAG, and rules-oriented resources.'}
               </p>
               <div className="mt-4 text-sm text-gray-500">
                 {t.updated} {githubTrending.lastUpdate} · {t.week} {githubTrending.week.split('-W')[1]}
@@ -49,21 +50,17 @@ export function GitHubPageClient() {
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-300">
                 {lang === 'zh'
-                  ? '如果你在做 AI agent、开发者工具导航、自动化工作流或 GitHub 热点追踪，这三个专题页会比单纯的排行榜更适合拿搜索流量。'
-                  : 'If you are building AI agents, devtool directories, automation workflows, or GitHub trend pages, these topic pages are often stronger SEO assets than raw rankings alone.'}
+                  ? '如果你在做 AI agent、开发者工具导航、自动化工作流或 GitHub 热点追踪，这些专题页会比单纯的排行榜更适合承接搜索需求。'
+                  : 'If you are building AI agents, devtool directories, automation workflows, or GitHub trend pages, these topic pages are often stronger search assets than raw rankings alone.'}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {[
-                  { href: '/github/mcp', label: 'MCP Servers' },
-                  { href: '/github/skills', label: 'Agent Skills' },
-                  { href: '/github/rules', label: 'AI Rules' },
-                ].map((item) => (
+                {githubTopicCollections.map((topic) => (
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    key={topic.id}
+                    href={`/github/${topic.id}`}
                     className="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-sm text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:bg-gray-900 dark:text-blue-300 dark:hover:bg-blue-950/30"
                   >
-                    {item.label}
+                    {topic.titleEn}
                   </Link>
                 ))}
               </div>
@@ -86,7 +83,7 @@ export function GitHubPageClient() {
               {lang === 'zh' ? '热门专题导航' : 'Topic navigation'}
             </h2>
             <span className="text-sm text-gray-500">
-              {lang === 'zh' ? 'MCP / Skills / Rules' : 'MCP / Skills / Rules'}
+              {lang === 'zh' ? 'MCP / Skills / Rules / Agents / Browser / RAG' : 'MCP / Skills / Rules / Agents / Browser / RAG'}
             </span>
           </div>
           <GitHubTopicPreview showAll />

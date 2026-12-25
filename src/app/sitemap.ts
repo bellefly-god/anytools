@@ -1,61 +1,53 @@
 import { MetadataRoute } from "next";
-import { categories, tools } from "@/data/tools";
-import { prompts } from "@/data/prompts";
-import { getPromptShowcaseById } from "@/data/prompt-showcases";
+import { categories, toolPageTools } from "@/data/tools";
 import { githubTopicCollections } from "@/data/github-topics";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
   const urls: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
+      lastModified,
       changeFrequency: "daily",
       priority: 1,
     },
     {
-      url: `${SITE_URL}/prompts`,
+      url: `${SITE_URL}/github`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    {
-      url: `${SITE_URL}/github`,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
   ];
 
+  // GitHub 专题（6 个）
   githubTopicCollections.forEach((topic) => {
     urls.push({
       url: `${SITE_URL}/github/${topic.id}`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.75,
     });
   });
 
-  prompts.forEach((prompt) => {
-    if (!getPromptShowcaseById(prompt.id)) return;
-    urls.push({
-      url: `${SITE_URL}/prompts/${prompt.id}`,
-      lastModified: prompt.updatedAt || prompt.createdAt,
-      changeFrequency: "monthly",
-      priority: prompt.hot ? 0.8 : 0.65,
-    });
-  });
-
-  tools.slice(0, 150).forEach((tool) => {
-    urls.push({
-      url: `${SITE_URL}/tool/${tool.id}`,
-      changeFrequency: "monthly",
-      priority: tool.featured ? 0.72 : 0.58,
-    });
-  });
-
-  // Category pages
+  // 工具分类（12 个）
   categories.forEach((category) => {
     urls.push({
       url: `${SITE_URL}/category/${category.id}`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
+    });
+  });
+
+  // 只输出有独立详情页的 150 个工具
+  toolPageTools.forEach((tool) => {
+    urls.push({
+      url: `${SITE_URL}/tool/${tool.id}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: tool.featured ? 0.7 : 0.58,
     });
   });
 

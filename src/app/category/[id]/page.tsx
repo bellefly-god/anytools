@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/site';
 import { notFound } from 'next/navigation';
 import { CategoryClient } from './CategoryClient';
+import { categoryGuides } from '@/data/category-guides';
 
 interface CategoryPageProps {
   params: Promise<{ id: string }>;
@@ -20,7 +21,8 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (!category) notFound();
 
   const title = `${category.name} · ${category.nameEn}`;
-  const description = category.description;
+  const guide = categoryGuides[id];
+  const description = guide ? `${guide.intro.slice(0, 110)}…` : category.description;
   const url = absoluteUrl(`/category/${category.id}`);
   return {
     title,
